@@ -1,0 +1,21 @@
+From: Rahul Verma <rahul.verma@novaconsulting.example>
+To: Dr. Mark Stevens <m.stevens@healthinc.example>; Sandra Chen <s.chen@healthinc.example>
+Cc: Priya Sharma <priya.sharma@novaconsulting.example>; Sunita Patel <sunita.patel@novaconsulting.example>
+Date: 2024-04-08 10:15:00 EST
+Subject: ERP Migration — Week 5 Status Update: Finance Data Gaps & Supply Chain Module
+
+Hi Mark and Sandra,
+
+Following up on our weekly steering check-in, I wanted to share a written update on two items we flagged during Week 5 of the SAP ERP migration to AWS:
+
+1. Finance Module Data Gaps:
+During our data quality validation, we identified 2-year historical gaps in the finance ledger export (specifically missing 2021 entries). As highlighted in our original proposal ($180,000, including $10,000 contingency), data quality issues are a high-risk area in legacy ERP migrations. Could Sandra's team send over the archived 2021 finance extract by end of week so we can run parallel validation?
+
+2. Supply Chain Custom SAP Code:
+Some custom SAP code in the supply chain module did not translate automatically via AWS DMS. Vikram Singh has taken ownership of manually translating those modules, and we expect this blocker to clear within 3 days.
+
+We remain on track for our 14-week delivery window (target completion: 2024-06-07) and are tracking contingency utilization carefully.
+
+Best regards,
+Rahul Verma
+Senior Engineer & Delivery Lead, Nova Consulting

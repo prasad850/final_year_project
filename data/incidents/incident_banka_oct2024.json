@@ -1,0 +1,24 @@
+{
+  "incident_id": "INC-2024-031",
+  "client": "Bank A",
+  "detected_at": "2024-10-02T21:10:00Z",
+  "resolved_at": "2024-10-02T22:40:00Z",
+  "duration_minutes": 90,
+  "severity": "high",
+  "impact": "Quarter-end batch jobs failed and retried; reports delayed by 90 minutes",
+  "affected_users": 40,
+  "symptoms": [
+    "pod OOMKilled",
+    "repeated restarts",
+    "batch jobs failing"
+  ],
+  "fix_applied": "raised memory limit to 1.5Gi and enabled autoscaling",
+  "fixed_by": "Sanjay Rao",
+  "root_cause": "memory limits tested on average volume, not quarter-end volume",
+  "prevention": "peak-volume load test and memory alerts before go-live",
+  "linked_ticket": "SUP-2024-0377",
+  "incident_commander": "Kavita Joshi",
+  "on_call_engineer": "Sanjay Rao",
+  "environment": "production",
+  "access_tag": "team:support,client:bank_a"
+}

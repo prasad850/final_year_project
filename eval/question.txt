@@ -1,0 +1,30 @@
+1.
+Which cloud platform was selected for Health Inc's ERP migration, and why?
+2.
+What was the total cost and duration of Bank A's Kubernetes migration proposal?
+3.
+Which database was selected for Retail Corp's loyalty reporting, and how fast did reports load?
+4.
+What machine learning techniques were planned for the Grocery App recommendation engine?
+5.
+How many customer records and stores did Retail Corp have?
+6.
+Who led the Health Inc GDPR compliance project, and how long was it planned to take?
+7.
+Why did Bank A choose managed AWS EKS instead of self-managed Kubernetes?
+
+
+
+
+
+
+What specific AWS IAM roles are required for the Bank A EKS deployment?
+Who is the Data Protection Officer at Health Inc and what is their email address?
+What exact Redis CLI command did we use to clear the session queue at Retail Corp?
+How much exactly did the Health Inc data quality delays cost us in the final budget?
+
+
+
+
+streamlit run frontend/streamlit_app.py
+uvicorn backend.main:app --reload

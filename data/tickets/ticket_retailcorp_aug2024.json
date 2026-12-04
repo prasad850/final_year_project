@@ -1,0 +1,27 @@
+{
+  "ticket_id": "SUP-2024-0334",
+  "client": "Retail Corp",
+  "project": "CRM Migration",
+  "reported_by": "client_marketing_user",
+  "reported_at": "2024-08-26T11:05:00Z",
+  "severity": "low",
+  "title": "Customers appear twice in loyalty app",
+  "description": "A few customers see two loyalty accounts after the CRM go-live.",
+  "assigned_to": "Sanjay Rao",
+  "status": "resolved",
+  "resolved_at": "2024-08-27T10:00:00Z",
+  "root_cause": "Stores kept creating customers with new phone formats after cutover; 112 new duplicates were not caught by the one-time dedupe.",
+  "resolution": "Ran the Nova dedupe service on a nightly schedule and added phone normalization at data entry. Rahul Verma advised on the matching rules.",
+  "runbook_steps": [
+    "Export the duplicate pairs",
+    "Run the dedupe service in review mode",
+    "Approve merges",
+    "Enable phone normalization on the entry form"
+  ],
+  "related_tickets": [],
+  "sla_tier": "Standard (8h response)",
+  "sla_met": true,
+  "support_team_lead": "Kavita Joshi",
+  "environment": "production",
+  "access_tag": "team:support,client:retail_corp"
+}

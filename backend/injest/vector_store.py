@@ -14,7 +14,7 @@ def get_collection():
 def add_chunks(chunks: list[dict]):
     collection = get_collection()
     texts = [c["text"] for c in chunks]
-    collection.add(
+    collection.upsert(
         embeddings=embed(texts),
         documents=texts,
         metadatas=[{"source": c["source"]} for c in chunks],

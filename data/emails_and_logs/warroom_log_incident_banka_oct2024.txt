@@ -1,0 +1,35 @@
+================================================================================
+NOVA CONSULTING — PRODUCTION INCIDENT WAR-ROOM LOG
+================================================================================
+Incident ID    : INC-2024-031
+Linked Ticket  : SUP-2024-0377
+Client         : Bank A
+Severity       : HIGH
+Detected At    : 2024-10-02T21:10:00Z
+Resolved At    : 2024-10-02T22:40:00Z
+Duration       : 90 minutes
+Affected Users : 40
+Incident Lead  : Kavita Joshi (Support Lead)
+Resolved By    : Sanjay Rao
+================================================================================
+
+[ALERT SUMMARY]
+Impact: Quarter-end batch jobs failed and retried; reports delayed by 90 minutes
+Observed Symptoms:
+  - pod OOMKilled
+  - repeated restarts
+  - batch jobs failing
+
+[TIMELINE & ENGINEERING NOTES]
+1. Automated monitoring alert fired in #support and triggered on-call escalation.
+2. On-call engineer (Sanjay Rao) acknowledged alert and joined the client war-room bridge.
+3. Diagnostic review of production metrics, container/database logs, and recent deployment history confirmed root cause:
+   ROOT CAUSE: memory limits tested on average volume, not quarter-end volume
+4. Mitigation applied in production:
+   FIX APPLIED: raised memory limit to 1.5Gi and enabled autoscaling
+5. Post-fix verification: Metrics stabilized, error rates returned to 0%, and client operations confirmed normal service restoration.
+
+[PREVENTIVE ACTION & HANDOVER]
+Prevention Plan: peak-volume load test and memory alerts before go-live
+Runbook Status : Updated by Sanjay Rao and reviewed by Support Lead Kavita Joshi.
+================================================================================

@@ -1,0 +1,35 @@
+================================================================================
+NOVA CONSULTING — PRODUCTION INCIDENT WAR-ROOM LOG
+================================================================================
+Incident ID    : INC-2025-021
+Linked Ticket  : SUP-2025-0268
+Client         : Grocery App
+Severity       : MEDIUM
+Detected At    : 2025-04-22T14:30:00Z
+Resolved At    : 2025-04-23T09:00:00Z
+Duration       : 1110 minutes
+Affected Users : 12000
+Incident Lead  : Kavita Joshi (Support Lead)
+Resolved By    : Neha Gupta
+================================================================================
+
+[ALERT SUMMARY]
+Impact: Recommendation requests slow during lunch peak; some app screens loaded without recommendations
+Observed Symptoms:
+  - p95 latency 4s
+  - database CPU high
+  - timeouts in mobile app
+
+[TIMELINE & ENGINEERING NOTES]
+1. Automated monitoring alert fired in #support and triggered on-call escalation.
+2. On-call engineer (Neha Gupta) acknowledged alert and joined the client war-room bridge.
+3. Diagnostic review of production metrics, container/database logs, and recent deployment history confirmed root cause:
+   ROOT CAUSE: unindexed embedding lookup scanned full table
+4. Mitigation applied in production:
+   FIX APPLIED: ANN index on embeddings and 10-minute cache
+5. Post-fix verification: Metrics stabilized, error rates returned to 0%, and client operations confirmed normal service restoration.
+
+[PREVENTIVE ACTION & HANDOVER]
+Prevention Plan: load test the API at peak traffic before launch
+Runbook Status : Updated by Neha Gupta and reviewed by Support Lead Kavita Joshi.
+================================================================================

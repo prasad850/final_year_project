@@ -2,17 +2,12 @@
 from dotenv import load_dotenv
 from pathlib import Path
 load_dotenv()
-import os
-print("KEY LOADED:", (os.getenv("GROQ_API_KEY") or "MISSING")[:12] + "...")
 import time
 from backend.injest.loader import load_documents
 from backend.injest.chunker import chunk_documents
 from backend.injest.vector_store import add_chunks
 from backend.graph.extractor import extract_facts
 from backend.graph.writer import write_document, write_extraction
-
-SKIP_GRAPH_FOLDERS = {"hr"}
-
 
 def should_extract_to_graph(path: str) -> bool:
     parts = Path(path).parts
@@ -37,14 +32,15 @@ def main():
     for doc in docs:
         # 1. Write Document node (once per file)
         write_document(doc["path"], {
-            "title": doc["path"].split("/")[-1],
+            "title": Path(doc["path"]).name,
             "type": doc["type"],
             "team": _infer_team(doc["path"]),
         })
 
         # 2. Chroma — always
         chunks = chunk_documents(doc)
-        add_chunks(chunks)
+        if chunks:
+            add_chunks(chunks)
         print(f"  {doc['path']}: {len(chunks)} chunks → Chroma")
 
         # 3. Neo4j — only for graph-worthy folders

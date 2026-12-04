@@ -1,0 +1,37 @@
+NOVA CONSULTING — ENTERPRISE SERVICE-BASED DATASET (MULTI-FORMAT EDITION)
+================================================================================
+Total Files : 48 (Zero .md files)
+Formats     : PDF (.pdf), Word (.docx), Excel (.xlsx), Plain Text (.txt), CSV (.csv), JSON (.json)
+
+FOLDER & FILE FORMAT MAPPING
+----------------------------
+1. proposals/        -> 5 PDF files   (Client Proposals & SOWs)         [Access: team:presales]
+2. case_studies/     -> 3 PDF files   (Anonymized Marketing Case Studies)[Access: public]
+3. design/           -> 3 PDF files   (Technical Architecture Designs)  [Access: team:delivery]
+4. post_mortems/     -> 3 PDF files   (Blameless Engineering Reviews)   [Access: team:delivery; pm_k8s_financial_anonymized = public]
+5. clients/          -> 3 DOCX files  (Client Discovery Briefs)         [Access: team:presales]
+6. adr/              -> 5 DOCX files  (Architecture Decision Records)   [Access: team:delivery]
+7. delivery_notes/   -> 4 DOCX files  (Weekly Delivery Status Reports)  [Access: team:delivery]
+8. hr/               -> 2 DOCX files  (Company Overview & Onboarding)   [Access: public]
+9. pricing/          -> 3 XLSX files  (Pricing & Effort Workbooks)      [Access: team:presales]
+10. tickets/         -> 5 JSON + 1 CSV (Support Tickets & Export)       [Access: team:support]
+11. incidents/       -> 3 JSON files  (Structured Incident Records)     [Access: team:support]
+12. slack/           -> 2 JSON files  (Slack Channel Exports)           [Access: per channel]
+13. emails_and_logs/ -> 5 TXT files   (War-Room Logs & Client Emails)   [Access: team:support / team:delivery]
+
+FIXED FACTS & BUILT-IN REASONING SCENARIOS (100% PRESERVED)
+-----------------------------------------------------------
+- ERP Migration (Health Inc)       | Lead: Rahul Verma  | 2024-03-01 to 2024-06-07 (14 wk) | $180,000
+- CRM Migration (Retail Corp)      | Lead: Rahul Verma  | 2024-06-03 (10 wk plan, 11 wk actual) | $120,000
+- GDPR Compliance (Health Inc)     | Lead: Sunita Patel | 2024-08-26 (9 wk plan, 12 wk actual, 2024-11-15) | $95,000
+- Kubernetes Migration (Bank A)    | Lead: Vikram Singh | 2024-05-06 to 2024-07-26 (12 wk) | $200,000
+- Recommendation Engine (Grocery)  | Lead: Neha Gupta   | 2025-01-13 to 2025-03-21 (10 wk) | $85,000
+- Reference only: Manufacturing Co (ERP, 2023, 10 weeks, led by Rahul Verma) — no project documents.
+
+Built-in Scenarios:
+- Repeated mistake: ADR-004 rejects MongoDB (Retail CRM) -> Neha proposes it again in Slack (2025-02)
+- Superseded decision: ADR-002 (real-time consent) superseded by ADR-003 (batch)
+- Cross-client reuse: ERP (Health Inc) methodology + parallel validation reused; case studies
+- Multi-hop: data quality problems in ERP and CRM, both led by Rahul; Redis/OOM incidents fixed by Sanjay
+- Who-knows-what: Vikram = Kubernetes/banking, Sunita = GDPR/healthcare, Sanjay = Redis/incidents, Neha = ML
+- Unanswerable traps preserved (absent from dataset): SOC 2 certification, Azure DevOps, Manufacturing Co pricing, any 2026 project.

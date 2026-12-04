@@ -1,0 +1,35 @@
+================================================================================
+NOVA CONSULTING — PRODUCTION INCIDENT WAR-ROOM LOG
+================================================================================
+Incident ID    : INC-2025-008
+Linked Ticket  : SUP-2025-0142
+Client         : Retail Corp
+Severity       : HIGH
+Detected At    : 2025-01-12T02:15:00Z
+Resolved At    : 2025-01-12T03:45:00Z
+Duration       : 90 minutes
+Affected Users : 250
+Incident Lead  : Kavita Joshi (Support Lead)
+Resolved By    : Sanjay Rao
+================================================================================
+
+[ALERT SUMMARY]
+Impact: CRM production server down 15 minutes per restart, 3 consecutive nights
+Observed Symptoms:
+  - server OOM
+  - nightly restart
+  - Redis memory 100%
+
+[TIMELINE & ENGINEERING NOTES]
+1. Automated monitoring alert fired in #support and triggered on-call escalation.
+2. On-call engineer (Sanjay Rao) acknowledged alert and joined the client war-room bridge.
+3. Diagnostic review of production metrics, container/database logs, and recent deployment history confirmed root cause:
+   ROOT CAUSE: backup job + active sessions exceeded memory
+4. Mitigation applied in production:
+   FIX APPLIED: pre-backup Redis queue clear
+5. Post-fix verification: Metrics stabilized, error rates returned to 0%, and client operations confirmed normal service restoration.
+
+[PREVENTIVE ACTION & HANDOVER]
+Prevention Plan: pre-backup memory check + queue clear
+Runbook Status : Updated by Sanjay Rao and reviewed by Support Lead Kavita Joshi.
+================================================================================

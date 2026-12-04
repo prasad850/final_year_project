@@ -1,0 +1,19 @@
+From: Rahul Verma <rahul.verma@novaconsulting.example>
+To: Laura Mendes <l.mendes@retailcorp.example>; Daniel Ortiz <d.ortiz@retailcorp.example>
+Cc: Priya Sharma <priya.sharma@novaconsulting.example>; Sunita Patel <sunita.patel@novaconsulting.example>
+Date: 2024-07-15 09:30:00 EST
+Subject: Retail Corp CRM Migration — Duplicate Customer Records & 1-Week Schedule Adjustment
+
+Hi Laura and Daniel,
+
+Good news on the reporting front: the new loyalty dashboards are now live in staging on PostgreSQL materialized views (per ADR-004), loading in approximately 3 seconds after we ruled out MongoDB during Week 4 benchmarking.
+
+However, during Week 6 reconciliation we discovered that roughly 3% of the 1.2M customer records (~38,000 records) are duplicated across your 180 stores due to inconsistent phone and email formatting. Because of this, loyalty point totals do not yet match the legacy on-premise CRM.
+
+To resolve this cleanly without risking loyalty data accuracy, we are building a normalization and fuzzy-matching deduplication pipeline and will send ambiguous pairs to your staff for quick review. This data quality remediation mirrors a pattern we resolved earlier this year on our Health Inc ERP migration, and will shift final delivery by 1 week (from 10 weeks planned to 11 weeks actual).
+
+Please let us know who on Daniel's team can own the manual review queue this week.
+
+Best regards,
+Rahul Verma
+Senior Engineer & Delivery Lead, Nova Consulting

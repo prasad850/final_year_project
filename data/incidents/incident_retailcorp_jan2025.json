@@ -1,0 +1,24 @@
+{
+  "incident_id": "INC-2025-008",
+  "client": "Retail Corp",
+  "detected_at": "2025-01-12T02:15:00Z",
+  "resolved_at": "2025-01-12T03:45:00Z",
+  "duration_minutes": 90,
+  "severity": "high",
+  "impact": "CRM production server down 15 minutes per restart, 3 consecutive nights",
+  "affected_users": 250,
+  "symptoms": [
+    "server OOM",
+    "nightly restart",
+    "Redis memory 100%"
+  ],
+  "fix_applied": "pre-backup Redis queue clear",
+  "fixed_by": "Sanjay Rao",
+  "root_cause": "backup job + active sessions exceeded memory",
+  "prevention": "pre-backup memory check + queue clear",
+  "linked_ticket": "SUP-2025-0142",
+  "incident_commander": "Kavita Joshi",
+  "on_call_engineer": "Sanjay Rao",
+  "environment": "production",
+  "access_tag": "team:support,client:retail_corp"
+}

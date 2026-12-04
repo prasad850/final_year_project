@@ -1,0 +1,27 @@
+{
+  "ticket_id": "SUP-2024-0291",
+  "client": "Health Inc",
+  "project": "ERP Migration",
+  "reported_by": "client_finance_user",
+  "reported_at": "2024-07-18T09:40:00Z",
+  "severity": "medium",
+  "title": "Month-end finance report times out",
+  "description": "The month-end general ledger report in the new ERP times out after 60 seconds. Finance team cannot close the month.",
+  "assigned_to": "Sanjay Rao",
+  "status": "resolved",
+  "resolved_at": "2024-07-18T15:20:00Z",
+  "root_cause": "A migrated finance table had no index on the posting date and account columns, so the report scanned 90 million rows.",
+  "resolution": "Rahul Verma designed a composite index on posting date and account; Sanjay applied it in the maintenance window. Report now runs in 8 seconds.",
+  "runbook_steps": [
+    "Find the slow query in RDS Performance Insights",
+    "Check for missing indexes on filter columns",
+    "Create the index in a maintenance window",
+    "Re-run the report and confirm under 15 seconds"
+  ],
+  "related_tickets": [],
+  "sla_tier": "Standard (8h response)",
+  "sla_met": true,
+  "support_team_lead": "Kavita Joshi",
+  "environment": "production",
+  "access_tag": "team:support,client:health_inc"
+}

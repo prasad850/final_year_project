@@ -1,0 +1,24 @@
+{
+  "incident_id": "INC-2025-021",
+  "client": "Grocery App",
+  "detected_at": "2025-04-22T14:30:00Z",
+  "resolved_at": "2025-04-23T09:00:00Z",
+  "duration_minutes": 1110,
+  "severity": "medium",
+  "impact": "Recommendation requests slow during lunch peak; some app screens loaded without recommendations",
+  "affected_users": 12000,
+  "symptoms": [
+    "p95 latency 4s",
+    "database CPU high",
+    "timeouts in mobile app"
+  ],
+  "fix_applied": "ANN index on embeddings and 10-minute cache",
+  "fixed_by": "Neha Gupta",
+  "root_cause": "unindexed embedding lookup scanned full table",
+  "prevention": "load test the API at peak traffic before launch",
+  "linked_ticket": "SUP-2025-0268",
+  "incident_commander": "Kavita Joshi",
+  "on_call_engineer": "Neha Gupta",
+  "environment": "production",
+  "access_tag": "team:support,client:grocery_app"
+}

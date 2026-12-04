@@ -1,0 +1,28 @@
+{
+  "ticket_id": "SUP-2024-0377",
+  "client": "Bank A",
+  "project": "Kubernetes Migration",
+  "reported_by": "client_platform_team",
+  "reported_at": "2024-10-02T21:10:00Z",
+  "severity": "high",
+  "title": "Batch service pods restarting repeatedly",
+  "description": "During quarter-end processing the batch service pods keep restarting and jobs fail.",
+  "assigned_to": "Sanjay Rao",
+  "status": "resolved",
+  "resolved_at": "2024-10-02T22:40:00Z",
+  "root_cause": "Pods were killed for exceeding the 512Mi memory limit under quarter-end volume.",
+  "resolution": "Raised memory limit to 1.5Gi, enabled horizontal pod autoscaling and added memory alerts at 80%. Vikram Singh reviewed the change.",
+  "runbook_steps": [
+    "Check pod status for OOMKilled",
+    "Compare memory usage to the configured limit",
+    "Raise the limit and enable autoscaling",
+    "Add an alert at 80% memory",
+    "Monitor for 30 minutes"
+  ],
+  "related_tickets": [],
+  "sla_tier": "Gold (4h response)",
+  "sla_met": true,
+  "support_team_lead": "Kavita Joshi",
+  "environment": "production",
+  "access_tag": "team:support,client:bank_a"
+}

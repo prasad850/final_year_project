@@ -124,6 +124,7 @@
 
 
 from backend.graph.neo4j_client import run_query
+from backend.graph.expert_finder import find_expert as find_graph_expert
 from backend.agents.state import AgentState
 from backend.rag.answerer import answer as rag_answer
 from backend.utils.llm import generate
@@ -180,7 +181,7 @@ def run_agent(question: str) -> AgentState:
     """Run the current RAG flow and enrich escalated answers with an expert."""
     result = rag_answer(question)
     decision = "escalate" if result["escalate"] else "answer"
-    expert = find_expert(question) if result["escalate"] else None
+    expert = find_graph_expert(question) if result["escalate"] else None
 
     return {
         "question": question,

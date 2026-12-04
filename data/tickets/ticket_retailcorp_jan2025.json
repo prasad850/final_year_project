@@ -1,0 +1,27 @@
+{
+  "ticket_id": "SUP-2025-0142",
+  "client": "Retail Corp",
+  "project": "CRM Migration",
+  "reported_by": "client_admin",
+  "reported_at": "2025-01-12T02:15:00Z",
+  "severity": "high",
+  "title": "Server restarts every night at 2am",
+  "description": "The production CRM server restarts every night at 2am, causing 10-15 minutes of downtime. Client operations team notified us.",
+  "assigned_to": "Sanjay Rao",
+  "status": "resolved",
+  "resolved_at": "2025-01-12T03:45:00Z",
+  "root_cause": "Redis session queue was not cleared before the nightly backup job ran. Backup job consumed all memory, triggering OOM restart.",
+  "resolution": "Added pre-backup script that clears Redis session queue. Backup job now runs with 60% free memory.",
+  "runbook_steps": [
+    "Check Redis memory usage (should not exceed 80%)",
+    "Verify nightly backup job is not overlapping with active sessions",
+    "Clear Redis session queue before backup runs",
+    "Restart backup job and monitor for 10 minutes"
+  ],
+  "related_tickets": [],
+  "sla_tier": "Gold (4h response)",
+  "sla_met": true,
+  "support_team_lead": "Kavita Joshi",
+  "environment": "production",
+  "access_tag": "team:support,client:retail_corp"
+}
